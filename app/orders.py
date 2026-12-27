@@ -46,7 +46,7 @@ def order_total(order: Order) -> float:
 def average_order_value(orders: list[Order]) -> float:
     """Return the mean order total. With no orders, the average is 0."""
     total = sum(order_total(order) for order in orders)
-    return total / len(orders)
+    return total / len(orders) if orders else 0
 
 
 def shipping_label(order: Order) -> str:
